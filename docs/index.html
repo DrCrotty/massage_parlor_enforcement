@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDLR Massage Enforcement Orders Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="eyebrow">Texas Department of Licensing and Regulation</div>
+      <h1>Massage Enforcement Orders</h1>
+      <p class="lede">
+        Explore enforcement orders as proportional symbols aggregated by city, county, or ZIP code.
+        Click any symbol to review the cases in that geography, listed from most recent to oldest.
+      </p>
+
+      <div class="panel">
+        <h2>View By</h2>
+        <div class="toggle-group" id="mode-toggle" role="radiogroup" aria-label="Geographic unit selector">
+          <button class="toggle is-active" data-mode="city" type="button" role="radio" aria-checked="true">City</button>
+          <button class="toggle" data-mode="county" type="button" role="radio" aria-checked="false">County</button>
+          <button class="toggle" data-mode="zip" type="button" role="radio" aria-checked="false">ZIP Code</button>
+        </div>
+      </div>
+
+      <div class="panel stats">
+        <div class="stat">
+          <span class="stat-label">Orders</span>
+          <strong id="orders-count">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Mapped Units</span>
+          <strong id="units-count">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Largest Cluster</span>
+          <strong id="largest-unit">-</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>How To Read</h2>
+        <p>
+          Larger circles represent more orders in the selected geography. Counts are based on unique
+          enforcement orders, not duplicated rows, within each city, county, or ZIP code.
+        </p>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="panel notes">
+        <h2>Notes</h2>
+        <p>
+          This interface is designed as a static GitHub Pages site. The data powering the map is stored
+          locally in JSON and can be regenerated from the source CSVs.
+        </p>
+      </div>
+    </aside>
+
+    <main class="map-panel">
+      <div class="map-header">
+        <div>
+          <span class="map-kicker">Interactive Map</span>
+          <h2 id="map-title">Orders by City</h2>
+        </div>
+        <button id="reset-view" type="button" class="ghost-button">Reset View</button>
+      </div>
+      <div id="map" aria-label="Map of enforcement orders"></div>
+    </main>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
